@@ -1,0 +1,215 @@
+/* Configurações Globais */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f8f9fa; /* Cinza um pouco mais claro */
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* Cabeçalho */
+header {
+    background: linear-gradient(90deg, #005a9e, #004a80);
+    color: #ffffff;
+    padding: 25px 30px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+}
+
+/* Conteúdo Principal */
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: grid;
+    gap: 40px; /* Espaçamento entre as seções */
+}
+
+h2 {
+    color: #005a9e;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 10px;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+section p {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+/* --- Estilos dos Flash Cards --- */
+
+.flashcard-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.flashcard {
+    background-color: transparent;
+    height: 300px;
+    perspective: 1000px;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+.flashcard:hover {
+    transform: translateY(-5px); /* Efeito flutuante */
+}
+
+.flashcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    border-radius: 12px;
+}
+
+/* Estado "virado" */
+.flashcard.is-flipped .flashcard-inner {
+    transform: rotateY(180deg);
+}
+
+.flashcard-front,
+.flashcard-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    box-sizing: border-box;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.flashcard-front {
+    background-color: #ffffff;
+    color: #005a9e;
+    border: 1px solid #e0e0e0;
+}
+
+.flashcard-front img {
+    margin-bottom: 15px;
+}
+
+.flashcard-front h3 {
+    font-size: 1.4rem;
+    margin: 0;
+}
+
+.flashcard-back {
+    background-color: #0078d4;
+    color: white;
+    transform: rotateY(180deg);
+}
+
+.flashcard-back h4 {
+    font-size: 1.3rem;
+    margin-top: 0;
+    border-bottom: 1px solid #fff;
+    padding-bottom: 5px;
+}
+
+.flashcard-back p {
+    font-size: 0.95rem;
+    color: #ffffff;
+}
+
+/* --- (NOVA) Seção Hardware --- */
+.hardware-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.hardware-item {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hardware-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+}
+
+.hardware-item h3 {
+    color: #005a9e;
+    font-size: 1.3rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.hardware-item p {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 0;
+    text-align: left;
+}
+
+
+/* --- Seção do Quiz --- */
+.quiz-section {
+    text-align: center;
+    background-color: #e6f2ff; /* Fundo azul claro para destacar */
+    padding: 30px 40px;
+    border-radius: 12px;
+    border: 1px solid #cce4ff;
+}
+
+.quiz-section h2 {
+    color: #004a80;
+    border: none;
+}
+
+.quiz-button {
+    display: inline-block;
+    background-color: #107c10; /* Verde */
+    color: #ffffff;
+    padding: 14px 32px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-top: 15px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.quiz-button:hover {
+    background-color: #0d650d;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Rodapé */
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    color: #888;
+    font-size: 0.9rem;
+    border-top: 1px solid #e0e0e0;
+}
